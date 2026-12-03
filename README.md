@@ -1,7 +1,6 @@
-Notice: This Repository was build Entirely with Claude just to experiement
-
-
 # SwiftServers Local Dash
+
+Notice: This Repository was build Entirely with Claude just to experiement
 
 A small desktop program that opens the SwiftServers panel
 (https://panel.swiftservers.org) in its own window — no browser tabs, no
