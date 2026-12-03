@@ -1,3 +1,6 @@
+Notice: This Repository was build Entirely with Claude just to experiement
+
+
 # SwiftServers Local Dash
 
 A small desktop program that opens the SwiftServers panel
