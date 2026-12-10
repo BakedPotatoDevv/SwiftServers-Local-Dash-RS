@@ -1,0 +1,22 @@
+[package]
+name = "swiftservers-local-dash"
+version = "1.0.0"
+edition = "2021"
+description = "Lightweight desktop wrapper for the SwiftServers panel"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+open = "5"
+url = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true
+panic = "abort"
+
+[profile.release.package."*"]
+opt-level = "z"

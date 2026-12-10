@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SwiftServers Local Dash",
+  "version": "1.0.0",
+  "identifier": "org.swiftservers.localdash",
+  "build": {
+    "frontendDist": "electron/build"
+  },
+  "app": {
+    "windows": []
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["electron/build/icon.ico"]
+  }
+}

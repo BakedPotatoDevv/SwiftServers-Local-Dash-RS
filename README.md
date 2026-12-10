@@ -1,51 +1,61 @@
 # SwiftServers Local Dash
 
-Notice: This Repository was build Entirely with Claude just to experiement
+This repository is a fork of [Tobias86825/SwiftServers-Local-Dash](https://github.com/Tobias86825/SwiftServers-Local-Dash), migrated from Electron to Rust/Tauri.
 
-A small desktop program that opens the SwiftServers panel
-(https://panel.swiftservers.org) in its own window — no browser tabs, no
-address bar, no browser UI around it. Just the panel, like an installed
-app.
+A small native Rust desktop wrapper for the SwiftServers panel at
+https://panel.swiftservers.org. The panel itself is served remotely; this
+project provides a lightweight Windows window using the system WebView2
+runtime instead of shipping Electron and a separate Chromium runtime.
 
-## Quick start (no install)
+## Build the executable
 
-Double-click `launch-swiftservers.bat`. It launches Microsoft Edge in
-"app mode" (`--app`), which opens the panel in a window with no tabs or
-browser chrome. Nothing to install.
+Install the Rust toolchain and the [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+with the **Desktop development with C++** workload. Windows 11 normally
+includes the WebView2 Runtime; other supported Windows installations may
+need the [Evergreen WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-## Packaged app (Electron)
-
-If you want a real program you can move to another PC or pin to the
-taskbar, use the Electron wrapper in `electron/`.
+From the repository root:
 
 ```powershell
-cd electron
-npm install
-npm start
+cargo build --release
 ```
 
-This opens the same panel in a native Electron window (Chromium under the
-hood, but no tabs, menu bar, or address bar).
+The executable is created at:
 
-### Build an .exe
+```text
+target/release/swiftservers-local-dash.exe
+```
+
+The executable requires WebView2 Runtime to be present on the destination
+computer and an internet connection to load the panel.
+
+### Create a desktop shortcut
+
+After building, run `setup.bat` from the repository folder. It creates
+`SwiftServers Local Dashboard.lnk` beside the repository, pointing to
+`target/release/swiftservers-local-dash.exe`. The batch file creates the
+shortcut; it does not build the executable.
+
+For an installable Windows package, install the Tauri CLI once and build with
+the bundler:
 
 ```powershell
-npm install --save-dev electron-builder
-npm run dist
+cargo install tauri-cli --version "^2"
+cargo tauri build
 ```
 
-The installer appears in `electron/dist/`.
+The NSIS installer is written under `target/release/bundle/nsis/`.
 
 ## Behaviour
 
-- External links (anything not on `panel.swiftservers.org`) open in your
-  default browser instead of inside the app.
-- Closing the window quits the program.
+- Opens the panel in a 1366×768 window (minimum 900×600).
+- Keeps HTTP(S) redirects—including authentication-provider redirects—inside the app.
+- Denies pop-up windows and opens off-site HTTP(S) pop-up targets in the default browser.
+- Uses the operating system's WebView2 runtime rather than bundling Chromium.
 
-## Files
+## Project files
 
-- `launch-swiftservers.bat` — zero-install Edge app-mode launcher
-- `electron/package.json` — app metadata and start script
-- `electron/main.js` — Electron window that loads the panel
-- `electron/preload.js` — preload script (context isolation on, nothing
-  exposed to the website by design)
+- `src/main.rs` — Rust application and webview navigation policy.
+- `Cargo.toml` / `Cargo.lock` — Rust dependencies and reproducible versions.
+- `tauri.conf.json` — Tauri window packaging and icon configuration.
+- `electron/build/` — retained SwiftServers icon assets used by the Windows build.
