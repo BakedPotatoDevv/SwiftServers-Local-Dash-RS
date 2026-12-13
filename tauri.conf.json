@@ -7,7 +7,12 @@
     "frontendDist": "build"
   },
   "app": {
-    "windows": []
+    "windows": [
+      {
+        "label": "main",
+        "title": "SwiftServers Local Dash"
+      }
+    ]
   },
   "bundle": {
     "active": true,
